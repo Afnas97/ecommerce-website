@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slideshow</title>
+    <style>
+        body {
+            font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif ;
+            background-color: lightgoldenrodyellow;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 600px;
+            margin: auto;
+            overflow: hidden; 
+            border: 10px solid darkseagreen; 
+            border-radius: 10px; 
+            text-align: center;
+            fill:antiquewhite;
+        }
+
+        .slides {
+            display: none; 
+            border:6px solid darkseagreen ;
+            border-radius: 30px;
+            margin: 20px;
+            padding: 10px;
+            text-align: center;
+            fill:antiquewhite;
+            box-shadow: 0 2px 5px rgba(252, 250, 250, 0.1);
+            width: 400px;
+        
+        }
+
+        img {
+            width: 100%; 
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .active {
+            display: block; 
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+    </style>
+</head>
+<body  >
+
+<div class="slideshow-container">
+    <div class="slides active">
+        <img src="c:\Users\afnas\AppData\Local\Temp\f7618b05-aadd-44ac-b313-73950b340e85_img.rar.e85\img\product-02.png" alt="Product 1">
+    </div>
+    <div class="slides">
+        <img src="https://m.media-amazon.com/images/I/515VP3WAwRL._SL1131_.jpg" alt="Product 2">
+    </div>
+    <div class="slides">
+        <img src="https://m.media-amazon.com/images/I/41hdcxulJJL.jpg" alt="Product 3">
+    </div>
+    <div class="slides">
+        <img src="https://m.media-amazon.com/images/I/41l9hRXcSiL.jpg" alt="Product 4">
+    </div>
+    
+    <h1>SunScreen</h2>
+        <h3><p>Price: <strike> $499  </strike>  399</p></h3>
+       <h3> <button>Add to Cart</button>
+        <button>Buy</button></h3>
+
+    <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+    <a class="next" onclick="changeSlide(1)">&#10095;</a>
+</div>
+
+<script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        const slides = document.getElementsByClassName("slides");
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none"; // Hide all slides
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) { slideIndex = 1 } // Reset to first slide
+        slides[slideIndex - 1].style.display = "block"; // Show the current slide
+        setTimeout(showSlides, 3000); // Change slide every 3 seconds
+    }
+
+    function changeSlide(n) {
+        slideIndex += n - 1; // Adjust index based on button click
+        showSlides();
+    }
+</script>
+
+</body>
+</html>

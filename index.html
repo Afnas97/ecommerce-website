@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEAUTY CARE</title>
+    <style>
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: lightgoldenrodyellow;
+        }
+        header {
+            background-color:darkseagreen;
+            color: #fff;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        nav {
+            margin: 10px 0;
+        }
+        nav a {
+            color: #fff;
+            margin: 0 50px;
+            text-decoration: none;
+           
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: space-around;
+        }
+       
+        
+        .product {
+            background: white;
+            border: 6px solid darkseagreen;
+            border-radius: 30px;
+            margin: 20px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 200px;     
+          
+                
+        }
+        .product img {
+            animation: forwards;
+            max-width: 100%;
+            height: 190px; 
+        }
+        .footer {
+            background-color: darkseagreen;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .search-container {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 8px 16px;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+        width: 300px;
+        max-width: 90vw;
+      }
+      .search-input {
+        flex-grow: 1;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 50px;
+        font-size: 16px;
+        outline: none;
+        background: rgba(255,255,255,0.75);
+        color: #333;
+        transition: background 0.3s ease;
+      }
+      .search-input::placeholder {
+    color: #aaa;
+  }
+  .search-input:focus {
+    background: #fff;
+  }
+  .search-button {
+    background: #5a67d8;
+    border: none;
+    margin-left: 12px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .search-button:hover {
+    background: #434190;
+  }
+    </style>
+</head>
+<body >
+
+<header>
+    <h1 style="font-family:cursive;">DREAM DAZZLE</h1>
+    <nav>
+        <a href="beautycare">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    
+</header>
+
+
+   
+    <img src="c:\Users\afnas\AppData\Local\Temp\114fccd6-4825-49e1-8d71-0f879705a00c_img.rar.00c\img\hero-banner-1.png" alt="banner 1" width="502"  >
+    <img src="c:\Users\afnas\AppData\Local\Temp\ab2a49a5-ffcf-4901-ab92-8524d08fca27_img.rar.a27\img\hero-banner-2.png" alt="banner 2" width="501">
+    <img src="c:\Users\afnas\AppData\Local\Temp\18a5256d-b1fa-458f-87d8-692c8cd36be0_img.rar.be0\img\hero-banner-3.png" alt="banner 3" width="500">
+</div>
+<form class="search-container" id="searchForm">
+    <input
+      type="search"
+      class="search-input"
+      id="searchInput"
+      placeholder="Search here..."
+      aria-label="Search"
+      required
+    />
+    <button type="submit" class="search-button">Search</button>
+  </form>
+  <script>
+    document.getElementById('searchForm').addEventListener('submit', function(event) {
+      event.preventDefault(); 
+      const query = document.getElementById('searchInput').value.trim();
+      if (query === 'sunscreen') {
+        window.location.href = 'sunscreen.html';
+      } else {
+        alert('No products found for: ' + query);
+      }
+    });
+  </script>
+<h2 style="background-color: darkseagreen;">OFFER ZONE UPTO 50 % <br></h2><br><br>
+
+  <div class="container"> 
+     
+    <p>
+    <div class="product">
+       <a href="sunscreen1.html"> <img src="c:\Users\afnas\AppData\Local\Temp\a2021965-2435-4989-a02d-3f45a07b946c_img.rar.46c\img\product-01.png" alt="SunScreen"></a>
+       <h3>SunScreen</h3>
+       <h3 style="background-color: darkseagreen;">20 %</h3>
+        
+    </div>
+
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\f7618b05-aadd-44ac-b313-73950b340e85_img.rar.e85\img\product-02.png" alt="Product 2">
+        <h3>Vitamin C Serum</h3>
+        <h3 style="background-color: darkseagreen;">20 %</h3>
+    </div>
+
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\1ac23204-1ab3-4ff2-8eb7-0233fe1faf8b_img.rar.f8b\img\product-03.png" alt="Product 3">
+        <h3>Shampoo</h3>
+        <h3 style="background-color: darkseagreen;">50 %</h3>
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\74295ee5-c0e2-4ce5-b0d2-23ebbd715708_img.rar.708\img\product-04.png" alt="SunScreen">
+        <h3>Moizturizer</h3>
+        <h3 style="background-color:darkseagreen;">35 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\fa21c3a6-5366-4061-a155-015028f223d6_img.rar.3d6\img\product-05.png" alt="SunScreen">
+        <h3>Whitening Badam Cream</h3>
+        <h3 style="background-color: darkseagreen;">10 %</h3>  
+            
+        </div>
+        
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\d96539c3-5f83-4295-9593-e17d33f8dc9f_img.rar.c9f\img\product-06.png" alt="SunScreen">
+        <h3>Lemon Oil</h3>
+        <h3 style="background-color: darkseagreen;">25 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\24eac088-1bc3-4936-93cf-e39a54572048_img.rar.048\img\product-07.png" alt="SunScreen">
+        <h3>Hand Butter</h3>
+        <h3 style="background-color: darkseagreen;">30 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\557b9704-676e-425a-8e7b-1991827c96c2_img.rar.6c2\img\product-08.png" alt="SunScreen">
+        <h3>Honey Oil</h3>
+        <h3 style="background-color: darkseagreen;">15 %</h3>
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\947da480-9ec5-4d47-8958-4f47c198d371_img.rar.371\img\product-09.png" alt="SunScreen">
+        <h3>Hair Cream</h3>
+        <h3 style="background-color: darkseagreen;">25 %</h3>
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\0be56396-0b70-4507-8863-626aa15899b8_img.rar.9b8\img\product-10.png" alt="SunScreen">
+        <h3>SunScreen</h3>
+        <h3 style="background-color: darkseagreen;">10 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\ca7ab4ee-0c00-4dc7-9e6f-e0ad46c643e7_img.rar.3e7\img\product-11.png" alt="SunScreen">
+        <h3>Pippette Cream</h3>
+        <h3 style="background-color: darkseagreen">10 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\389192b5-4cf6-4c6e-9f5f-78fae12e2691_img.rar.691\img\product-15.jpg" alt="SunScreen">
+        <h3>Orange Body Lotion</h3>
+        <h3 style="background-color: darkseagreen;">30 %</h3>
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\8b4b7b8d-015a-41fd-b98c-e8c5a607271f_img.rar.71f\img\product-17.jpg" alt="SunScreen">
+        <h3>Haldi body lotion</h3>
+        <h3 style="background-color: darkseagreen;">50 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\2dd1cd23-3613-412a-b76d-f1a3e659c706_img.rar.706\img\collection-1.png" alt="SunScreen">
+        <h3>Whitening Cream</h3>
+        <h3 style="background-color: darkseagreen;">50 %</h3>
+        
+    </div>
+    <div class="product">
+        <img src="c:\Users\afnas\AppData\Local\Temp\d3e9cf2a-1bd3-4e83-943f-a943b5f4572f_img.rar.72f\img\collection-2.png" alt="SunScreen">
+        <h3>Beauty Kit</h3>
+        <h3 style="background-color: darkseagreen;">50 %</h3>
+  
+            
+        </div>
+    
+</p>
+
+<footer class="footer">
+    <p>&copy; 2025 BEAUTY CARE. All rights reserved.</p>
+    <img src="c:\Users\afnas\AppData\Local\Temp\32b2d708-9d8f-4986-a1a6-0fec29f3baf4_img.rar.af4\img\pay.png" alt="pay" width="200">
+</footer>
+
+</body>
+</html>

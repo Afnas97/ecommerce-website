@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flipkart-Like Cart Buy Section</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+    body {
+      background:lightgoldenrodyellow;
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .cart-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      width: 460px;
+      padding: 34px;
+      display:flex;
+      flex-direction: column;
+      gap: 20px;
+      border: 6px solid darkseagreen;
+      border-radius: 30px;
+      text-align: center;
+    }
+
+    .product-info {
+      display: flex;
+      gap: 20px;
+    }
+
+    .product-image {
+      width: 300px;
+      height: 300px;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .product-details {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1a1a1a;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #fb641b;
+    }
+
+    .original-price {
+      text-decoration: line-through;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    .discount {
+      color: #388e3c;
+      font-weight: 600;
+    }
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      background: #f1f3f6;
+      border-radius: 8px;
+      width: 130px;
+      justify-content: space-between;
+      padding: 8px 12px;
+      user-select: none;
+    }
+
+    .qty-btn {
+      background: #e0e0e0;
+      border: none;
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #333;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .qty-btn:hover {
+      background: #c7c7c7;
+    }
+
+    .qty-number {
+      font-size: 1.1rem;
+      font-weight: 600;
+      width: 36px;
+      text-align: center;
+      color: #222;
+    }
+
+    .total-section {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      color: #1e1e1e;
+    }
+
+    .buy-now-btn {
+      margin-top: 24px;
+      background: #fb641b;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 6px 12px rgba(251, 100, 27, 0.4);
+    }
+
+    .buy-now-btn:hover {
+      background: #e55300;
+      box-shadow: 0 8px 18px rgba(229, 83, 0, 0.55);
+    }
+
+    /* Responsive */
+    @media (max-width: 400px) {
+      .cart-container {
+        width: 95vw;
+        padding: 16px;
+      }
+      .product-image {
+        width: 80px;
+        height: 80px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container" role="region" aria-label="Shopping Cart">
+    <div class="product-info">
+      <img
+        src="https://rukminim2.flixcart.com/image/612/612/xif0q/sunscreen/y/7/p/50-daily-glow-with-vitamin-c-turmeric-for-sun-protection-50-original-imahyaukjx7mjhds.jpeg?q=70"
+        alt="Chemist at Play Sunscreen - SPF 50 PA++++ Hydrating Gel Sunscreen with Hyaluronic Acid & Ceramides | SPF 50+ PA++++  (45 g)"
+        class="product-image"
+      />
+      <div class="product-details">
+        <div>
+          <div class="product-title">Chemist at Play Sunscreen - SPF 50 PA++++ Hydrating Gel Sunscreen with Hyaluronic Acid & Ceramides | SPF 50+ PA++++  (45 g)</div>
+          <div class="product-desc">357 Ratings |  154 Reviews | Special price</div>
+        </div>
+        <div class="price-section">
+          <div class="price">₹348</div>
+          <div class="original-price">₹349</div>
+          <div class="discount">20% off </div>
+        </div>
+      </div>
+    </div>
+    <div class="quantity-selector" aria-label="Select quantity">
+        <button class="qty-btn" id="decrement" aria-label="Decrease quantity">−</button>
+        <div class="qty-number" id="quantity" aria-live="polite" aria-atomic="true">1</div>
+        <button class="qty-btn" id="increment" aria-label="Increase quantity">+</button>
+      </div>
+  
+      <div class="total-section">
+        <div>Total Price:</div>
+        <div id="total-price" aria-live="polite" aria-atomic="true">₹348</div>
+      </div>
+  
+      <button class="buy-now-btn" id="buy-now-btn" aria-label="Buy Now Button">Buy Now</button>
+    </div>
+  
+    <script>
+      (function() {
+        const price = 14999;
+        const quantityEl = document.getElementById('quantity');
+        const totalPriceEl = document.getElementById('total-price');
+        const decrementBtn = document.getElementById('decrement');
+        const incrementBtn = document.getElementById('increment');
+        const buyNowBtn = document.getElementById('buy-now-btn');
+  
+        let quantity = 1;
+  
+        function updateTotal() {
+          const total = price * quantity;
+          totalPriceEl.textContent = ₹${total.toLocaleString('en-IN')};
+        }
+  
+        decrementBtn.addEventListener('click', () => {
+          if (quantity > 1) {
+            quantity--;
+            quantityEl.textContent = quantity;
+            updateTotal();
+          }
+        });
+  
+        incrementBtn.addEventListener('click', () => {
+          quantity++;
+          quantityEl.textContent = quantity;
+          updateTotal();
+        });
+  
+        buyNowBtn.addEventListener('click', () => {
+          alert(Thank you for your purchase! You bought ${quantity} item(s) for a total of ₹${(price * quantity).toLocaleString('en-IN')}.);
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
